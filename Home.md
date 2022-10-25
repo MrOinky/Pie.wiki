@@ -7,5 +7,5 @@ This wiki covers all of the additions and changes Pie makes to Kristal and how t
 
 ## Contents
 This wiki is split into two sections:
-* New Functionality - This part of the wiki looks at the new functions added to pie by default.
+* [Features](https://github.com/MrOinky/Pie/wiki/Features) - This part of the wiki looks at the new features added to pie by default.
 * [Callbacks](https://github.com/MrOinky/Pie/wiki/Callbacks) - A list of all the extendable callbacks added to the Item class for adding your own custom functionality.
