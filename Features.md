@@ -1,6 +1,3 @@
-This page is currently UNDER CONSTRUCTION.
-Information may be missing or incorrect at this time. 
-
 # Features
 Pie adds a variety of new features to items in Kristal, spanning both the `Item` and `HealItem` classes. The built in features for Pie aim to expand the capabilities of items to make them more flexible. All features' behaviour are defined by new values added to these classes. See below for a list of features and how to control them.
 
@@ -71,51 +68,96 @@ Currently, Pie supports the following new features:
 ### Passive Healing (`Item` - Equipment)
 Passive Healing in Pie does exactly what the name suggests - it heals a battler by a certain amount every given number of turns. This can also optionally deduct tension as a cost for healing the battler. If the party tension is lower than the Tension cost, the battler will not be healed, and tension will not be withdrawn. Additionally, if the battler has maximum health, they will not receive healing, and tension will not be withdrawn.
 
-Passive Healing can be added to equipment and it behaviour controlled by the following variables and getters:
-* `self.passive_heal` _(boolean)_: Whether the item can conduct passive healing. `false` by default.
-* `item:doesPassiveHeal(chara)` _(boolean)_: Returns a boolean representing whether the item can conduct passive healing or not. Returns `self.passive_heal` by default.
-* `self.passive_heal_amount` _(integer)_: The amount of health restored by this item.
-* `item:getPassiveHealAmount(chara)` _(integer)_: Returns the amount of health restored by this item. By default, `self.passive_heal_amount` is returned.
-* `self.passive_heal_cost` _(integer)_: The tension cost of passive healing for this item.
-* `item:getPassiveHealCost(chara)` _(integer)_: Returns the tension cost of passive healing for this item. By default, `self.passive_heal_cost` is returned.
-* `self.passive_heal_frequency` _(integer)_: The number of turns between heals, with `1` healing every turn. `1` by default.
-* `item:getPassiveHealFrequency(chara)` _(integer)_: Returns the number of turns between heals, with `1` healing every turn. Returns `self.passive_heal_frequency` by default.
+Passive Healing can be added to equipment and its behaviour controlled by the following variables and getters:
+* `passive_heal` _(boolean)_: Whether the item can conduct passive healing. `false` by default.
+* `doesPassiveHeal(chara)` _(boolean)_: Returns a boolean representing whether the item can conduct passive healing or not. Returns `passive_heal` by default.
+* `passive_heal_amount` _(integer)_: The amount of health restored by this item.
+* `getPassiveHealAmount(chara)` _(integer)_: Returns the amount of health restored by this item. By default, `passive_heal_amount` is returned.
+* `passive_heal_cost` _(integer)_: The tension cost of passive healing for this item.
+* `getPassiveHealCost(chara)` _(integer)_: Returns the tension cost of passive healing for this item. By default, `passive_heal_cost` is returned.
+* `passive_heal_frequency` _(integer)_: The number of turns between heals, with `1` healing every turn. `1` by default.
+* `getPassiveHealFrequency(chara)` _(integer)_: Returns the number of turns between heals, with `1` healing every turn. Returns `passive_heal_frequency` by default.
 
 ### Passive Tension Regeneration (`Item` - Equipment)
+Passive Tension Regeneration behaves in the same way as Passive Healing, but tension and health have their roles reversed - tension is restored and health is used as the cost (if one exists) and, likewise, if not enough health is present, tension will not be restored, or if tension is full, no health will be withdrawn.
 
-### Passive Damage (`Item` - Equipment)
+Passive Tension Regeneration can be added to equipment and its behaviour controlled by the following variables and getters:
+* `passive_tension` _(boolean)_: Whether the item can conduct passive tension restoration. `false` by default.
+* `doesPassiveTension(chara)` _(boolean)_: Returns a boolean representing whether the item can conduct passive tension restoration or not. Returns `passive_tension` by default.
+* `passive_tension_amount` _(integer)_: The amount of tension restored by this item.
+* `getPassiveTensionAmount(chara)` _(integer)_: Returns the amount of tension restored by this item. By default, `passive_tension_amount` is returned.
+* `passive_tension_cost` _(integer)_: The health cost of passive tension regeneration for this item.
+* `getPassiveTensionCost(chara)` _(integer)_: Returns the health cost of passive tension restoration for this item. By default, `passive_tension_cost` is returned.
+* `passive_tension_frequency` _(integer)_: The number of turns between tension restores, with `1` triggering every turn. `1` by default.
+* `getPassiveTensionFrequency(chara)` _(integer)_: Returns the number of turns between tension restores, with `1` triggering every turn. Returns `passive_tension_frequency` by default.
 
 ### Passive Item Generation (`Item` - Equipment)
+Passive item generation takes a slightly more abstract principle than other passive effects - rather than healing or restoring tension, it instead focuses on granting items to the party. As with the other passive effects, it still follows the same set of rules, and can charge both health and tension to grant items.
+
+Passive Item Generation can be implemented and controlled on equipment by using the following variables and getters:
+* `passive_item` _(boolean)_: Whether this item can passively grant other items to the party. `false` by default.
+* `doesPassiveItem(chara)` _(boolean)_: Returns whether this item can passively grant other items to the party. By default, this is set to return `passive_item`.
+* `passive_item_name` _(string)_: The name of the passive item to be given to the party. Must be able to go into the `items` storage.
+* `getPassiveItemName(chara)` _(string)_: Returns the name of the passive item to be given to the party. By default, this is set to return `passive_item_name`.
+* `passive_item_tensioncost` _(integer)_: The amount of tension withdrawn when given this item.
+* `getPassiveItemTensionCost(chara) _(integer)_: Returns the amount of tension withdrawn when given this item. By default, this is set to return `passive_item_tensioncost`.
+* `passive_item_healthcost` _(integer)_: The amount of health deducted upon giving this item.
+* `getPassiveItemHealthCost(chara) _(integer)_: Returns the amount of health dedcuted upon giving this item. By default, this is set to return `passive_item_healthcost`.
+* `passive_item_frequency` _(integer)_: The number of turns between each item being generated, with `1` being every turn. `1` by default.
+* `getPassiveItemFrequency(chara) _(integer)_: Returns the number of turns between each item being generated. By default, this is set to return `passive_item_frequency`.
+
+### Passive Damage (`Item` - Equipment)
+Passive damage is another of the passive effects available, functioning as the inverse of healing; Unsurprisingly, passive damage deals damage to the holder of the item over time, however, unlike the main trio of passive effects, this one has no settable cost _(because who would want to pay to be hurt?)_ as well as being able to kill the holder if they are hurt too much.
+> _Note: this can not be used to replicate a Thorn Ring-styled health sapping effect._
+
+Passive Damage can be added to equipment and controlled using the following variables and getters:
+
+* `passive_hurt` _(boolean)_: Whether the item can inflict passive damage. `false` by default.
+* `doesPassiveHurt(chara)` _(boolean)_: Returns a boolean representing whether the item can inflict passive damage or not. Returns `passive_hurt` by default.
+* `passive_hurt_amount` _(integer)_: The amount of damage inflicted by this item.
+* `getPassiveHurtAmount(chara)` _(integer)_: Returns the amount of damage inflicted by this item. By default, `passive_hurt_amount` is returned.
+* `passive_hurt_frequency` _(integer)_: The number of turns between each hit, with `1` hitting every turn. `1` by default.
+* `getPassiveHurtFrequency(chara)` _(integer)_: Returns the number of turns between hits, with `1` hitting every turn. Returns `passive_hurt_frequency` by default.
 
 ### Healing Boost (`Item` - Equipment)
 Healing boosts are a bonus applicable to equipment that increases how effective `HealItem` healing is. Functioning alike the Burnt Pan from UNDERTALE, they currently support additive boosts only.
 
 The following variables and getters can be used to give items Healing Boosts:
-`self.heal_bonus` _(integer)_: The amount of bonus health restored when the holder of this item uses a `HealItem`.
-`item:getHealBonus(chara)` _(integer)_: Returns the amount of bonus health restored when the holder of this item uses a `HealItem`. By default, this returns `self.heal_bonus`.
+* `heal_bonus` _(integer)_: The amount of bonus health restored when the holder of this item uses a `HealItem`.
+* `getHealBonus(chara)` _(integer)_: Returns the amount of bonus health restored when the holder of this item uses a `HealItem`. By default, this returns `heal_bonus`.
 
 ### Victory Healing (`Item` - Equipment)
 Victory healing is a bonus applicable to equipment that restores health to the wearer when the battle ends.
 
 The following variables and getters can be used to give items Victory Healing:
-`self.victory_heal` _(integer)_: The amount of health restored at the end of battle.
-`item:getVictoryHealAmount(chara)` _(integer)_: Returns the amount of health restored at the end of battle. By default, this will return `self.victory_heal`.
+* `victory_heal` _(integer)_: The amount of health restored at the end of battle.
+* `getVictoryHealAmount(chara)` _(integer)_: Returns the amount of health restored at the end of battle. By default, this will return `victory_heal`.
 
-### Future Heals (HealItem)
+### Future Heals (`HealItem`)
+Future Heals are a new method of healing for any `HealItem`, usable in conjunction with normal healing, or on its own.
+
+The following variables and getters can be used to give healing items Future Healing:
+* `future_heal_amount` _(integer)_: The amount of health restored through future healing.
+* `future_heal_turns` _(integer)_: The amount of turns the future healing will take place in.
+* `getFutureHealAmount(chara)` _(integer)_: Returns the amount of health restored through future healing. By default, this will return `future_heal_amount`.
+* `getFutureHealTurns(chara)` _integer)_: Returns the number of turns before future healing will occur for this item. By default, this will return `future_heal_turns`.
+
+
+***
+
 
 ## Bonuses
 The implementation of some of the above features has also resulted in new functionality for some other parts of Kristal. Although not technically primary features of this library, they can be used by any part of a mod as they are necessary. These features are as follows:
 
 ### Future Heals Everywhere
 `PartyMember:futureHeal(amount, turns)` - Used internally by Future Heal items, this function can be called from any `PartyMember` whilst in battle to create a new future heal.
-> `amount` _(integer)_: The amount of health to restore.
->
-> `turns` _(integer)_: The number of turns to restore health in.
+* `amount` _(integer)_: The amount of health to restore.
+* `turns` _(integer)_: The number of turns to restore health in.
 
 `self.future_heals` (`PartyMember`) - A table of all pending future heals. Just like `PartyMember:futureHeal()`, it is used internally for Future Heal items.
 
 ### Encounter Turn Tracker
 This does only take about 5 seconds to manually implement, but a feature is a feature either way!
 
-`self.turn` (`Encounter`) - Reflects the current turn of the battle. Starts at 1, and is increased in `Encounter:onTurnEnd()`.
-> _Note: If Pie behaves strangely or causes unexpected interactions inside a mod, it may be a result of several instances of `self.turn` being incremented in the Encounter file. If this is the case, remove all other instances of `self.turn` being set/modified to fix this.
+* `turn` (`Encounter`) - Reflects the current turn of the battle. Starts at 1, and is increased in `Encounter:onTurnEnd()`.
+> _Note: If Pie behaves strangely or causes unexpected interactions inside a mod, it may be a result of several instances of `turn` being incremented in the Encounter object. If this is the case, all other instances of `turn` being set/modified should be removed._
