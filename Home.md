@@ -1,5 +1,5 @@
 # Welcome to the Pie wiki!
-Pie is a library for the Deltarune fangame engine [Kristal](https://github.com/KristalTeam/Kristal) that expands upon the functionality of items. The wiki is currently accurate for Pie `v1.0.0`
+Pie is a library for the Deltarune fangame engine [Kristal](https://github.com/KristalTeam/Kristal) that expands upon the functionality of items. The wiki is currently accurate for Pie `v1.1.0`
 
 This wiki covers all of the additions and changes Pie makes to Kristal and how to utilize them. The `pie_examples` library is also available to look through for examples of Pie in action.
 
