@@ -60,11 +60,29 @@ The first argument of a callback will always be `battler` which references the b
 `Item:beforeHolderHurt(battler, damage, defending)` - Called just before the holder of this item is hurt by an attack. If this callback returns `true`, the holder will not take any damage.
 * `damage` _(integer)_: The amount of damage that will be dealt to `battler`. 
 * `defending` _(boolean)_: Whether `battler` is currently defending.
+> _IMPORTANT: if you are overriding `beforeHolderHurt()`, you must call `super:beforeHolderHurt()` for some library functionality to work correctly._
 
 `Item:onHolderHurt(battler, damage, defending)` - Called when the holder of this item is hurt by an attack.
 * `damage` _(integer)_: The amount of damage taken by `battler`. 
 * `defending` _(boolean)_: Whether `battler` is currently defending.
+> _IMPORTANT: if you are overriding `onHolderHurt()`, you must call `super:onHolderHurt()` for some library functionality to work correctly._
 
 `Item:beforeHolderDowned(battler)` - Called just before the holder of this item is downed. If this callback returns `true`, the holder will not be downed.
 
 `Item:onHolderDowned(battler)` - Called when the holder of this item is downed.
+
+`Item:onDodge(battler, damage, defending)` *(New in `v1.1.0`)* - Called when this item triggers its dodge effect. Creates a "miss" text and plays a sound by default.
+* `damage` _(integer)_: The amount of damage taken by `battler`. 
+* `defending` _(boolean)_: Whether `battler` is currently defending.
+
+`Item:onThorns(battler, damage, thorned, enemy, defending)` *(New in `v1.1.0`)* - Called when this item triggers its thorns effect. Plays a sound by default.
+* `damage` _(integer)_: The amount of damage taken by `battler`. 
+* `thorned` _(integer)_: The amount of damage dealt to `enemy`.
+* `enemy` _(EnemyBattler)_: The enemy struck by the thorns effect.
+* `defending` _(boolean)_: Whether `battler` is currently defending.
+
+`Item:onReflect(battler, damage, reflected, enemy, defending)` *(New in `v1.1.0`)* - Called when this item triggers its reflect effect. Plays a sound by default.
+* `damage` _(integer)_: The amount of damage taken by `battler`. 
+* `reflected` _(integer)_: The amount of damage dealt to `enemy`.
+* `enemy` _(EnemyBattler)_: The enemy struck by the thorns effect.
+* `defending` _(boolean)_: Whether `battler` is currently defending.
