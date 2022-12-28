@@ -138,6 +138,13 @@ The following variables and getters can be used to give items Victory Healing:
 * `victory_heal` _(integer)_: The amount of health restored at the end of battle.
 * `getVictoryHealAmount(chara)` _(integer)_: Returns the amount of health restored at the end of battle. By default, this will return `victory_heal`.
 
+### Starting Tension (`Item` - Equipment) *(New in `v1.1.1`)*
+Starting tension is a bonus applicable to equipment that gives the party tension at the start of battle.
+
+The following variables and getters can be used to give items Starting Tension:
+* `starting_tension` _(integer)_: The amount of tension granted at the start of battle.
+* `getStartingTensionAmount(chara)` _(integer)_: Returns the amount of tension granted at the start of battle. By default, this will return `starting_tension`.
+
 ### Future Heals (`HealItem`)
 Future Heals are a new method of healing for any `HealItem`, usable in conjunction with normal healing, or on its own.
 
